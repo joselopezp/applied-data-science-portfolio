@@ -1,0 +1,90 @@
+# ======================
+# Python
+# ======================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.so
+
+# ======================
+# Virtual environments
+# ======================
+.venv/
+venv/
+env/
+.env
+
+# ======================
+# IDEs / Editors
+# ======================
+.vscode/
+.idea/
+.spyderproject
+.spyproject
+spyder_config.ini
+*.swp
+
+# ======================
+# Jupyter Notebooks
+# ======================
+.ipynb_checkpoints/
+
+# ======================
+# OS files
+# ======================
+.DS_Store
+Thumbs.db
+
+# ======================
+# Logs
+# ======================
+*.log
+
+# ======================
+# Build / Distribution
+# ======================
+dist/
+build/
+*.egg-info/
+
+# ======================
+# Bootcamp / Local practice
+# ======================
+learning/
+
+# ======================
+# Raw data (never commit source data)
+# ======================
+**/data/raw/*
+!**/data/raw/README.md
+
+# ======================
+# Processed and final data
+# ======================
+**/data/processed/*
+!**/data/processed/README.md
+
+**/data/final/*
+!**/data/final/README.md
+
+# ======================
+# Model artifacts
+# ======================
+**/models/*.pkl
+**/data/processed/*.pkl
+**/data/processed/*.npy
+**/data/final/*.npy
+**/data/final/*.csv
+
+# ======================
+# Project-specific exclusions
+# ======================
+projects/project-3-eda-pequeshop/reports/executive/
+projects/project-3-eda-pequeshop/reports/technical/
+
+# ======================
+# Claude Code
+# ======================
+CLAUDE.md
