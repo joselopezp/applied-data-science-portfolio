@@ -5,8 +5,8 @@
 
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![Machine Learning](https://img.shields.io/badge/ML-Scikit--Learn%20%7C%20XGBoost-F7931E?logo=scikitlearn&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Apps-Streamlit-FF4B4B?logo=streamlit&logoColor=white)
 ![Framework](https://img.shields.io/badge/Framework-CRISP--DM%20%2B%20Lean-2E86AB)
+![License](https://img.shields.io/badge/License-MIT-yellow)
 ![Status](https://img.shields.io/badge/Status-Active-brightgreen)
 
 ---
@@ -16,23 +16,44 @@
 My Industrial Engineering background taught me one thing before data science did:
 **start with the business problem, not the data.**
 
-This portfolio applies that principle end-to-end — from problem framing to deployed ML systems.
-Every project follows a CRISP-DM + Lean structure, filtered by one question at every phase:
-*does this analysis support a real business decision?*
-
-Projects here span ML modeling, interactive apps, AI agents, and business case studies —
-all built to demonstrate impact, not just technique.
+This portfolio applies that principle end-to-end — from problem framing to
+deployment-ready ML systems. Every project follows a CRISP-DM + Lean structure,
+filtered by one question at every phase: *does this analysis support a real
+business decision?*
 
 > 🎓 Bootcamp work: [bootcamp-data-science-portfolio](https://github.com/joselopezp/bootcamp-data-science-portfolio)
 
 ---
 
-## 🚀 Featured Projects
+## 🚀 Featured Project
 
-| Project | Domain | Key Techniques | Deliverable | Status |
-|---|---|---|---|:---:|
-| [Fraud Detection System](projects/fraud-detection/) | FinTech | XGBoost · SMOTE · Cost-based threshold · Expected Loss | Notebook + Streamlit app | 🔄 In progress |
-| [Tax Rate Simulator](projects/tax-rate-simulator/) | Public Policy · EconML | Panel regression · Monte Carlo · Laffer Curve | Interactive dashboard | 🔜 Planned |
+### [Fraud Detection System](projects/fraud-detection/) · FinTech · ✅ Complete
+
+**Decision supported:** at what threshold should a transaction be flagged as fraudulent,
+given that missing fraud costs 20x more than blocking a legitimate customer?
+
+The project reframes fraud detection as a **cost minimization problem**, not a
+classification problem — because a model that flags nothing scores 99.83% accuracy
+and catches zero fraud.
+
+| Metric | Naive baseline | This system |
+|---|---|---|
+| Fraud caught | 0 of 71 (0%) | **58 of 71 (81.7%)** |
+| Expected Loss | USD 21,300 | **USD 4,320 (−79.7%)** |
+| Legitimate blocked | 0 | 28 (reviewable manually) |
+
+**Model:** Random Forest + `class_weight='balanced'` · calibrated threshold t\* = 0.0414
+**Test set:** 42,721 transactions · 71 fraud cases (0.17% rate)
+**Techniques:** cost-based threshold calibration · AUC-PR · Expected Loss · 9-model leaderboard
+
+Two of four targets were not met (AUC-PR 0.7861 vs 0.85 · precision 0.6744 vs 0.70)
+and both are documented with their cause in the executive summary rather than hidden.
+Cost parameters are assumed values, not real institutional loss records — the
+recommendation states this as the first calibration step before deployment.
+
+📄 [Executive Summary (EN)](projects/fraud-detection/reports/executive_summary_EN.md) ·
+[Resumen Ejecutivo (ES)](projects/fraud-detection/reports/executive_summary_ES.md) ·
+6 notebooks covering the full CRISP-DM cycle
 
 ---
 
@@ -41,25 +62,30 @@ all built to demonstrate impact, not just technique.
 ```
 applied-data-science-portfolio/
 ├── projects/      ← End-to-end ML projects (CRISP-DM + Lean)
-├── apps/          ← Streamlit dashboards and interactive tools
-├── agents/        ← AI agent projects
-└── cases/         ← Business case studies (consulting-style)
+│   └── fraud-detection/
+│       ├── notebooks/   ← 01 business → 06 deployment
+│       ├── reports/     ← Executive summaries + figures
+│       └── src/
+└── requirements.txt
 ```
 
-### Projects
-Full CRISP-DM lifecycle — from business understanding to deployment-ready artifacts.
-Each project starts with a Problem Statement Canvas, not a dataset.
+Each project starts with a Problem Statement Canvas, not a dataset, and ends with a
+business-readable conclusion — not a metric.
 
-### Apps
-Interactive tools built on top of project outputs.
-Designed for business stakeholders, not just technical audiences.
+---
 
-### Agents
-AI agent projects applying LLMs to automate analytical and business workflows.
+## 🗺 Roadmap
 
-### Cases
-Consulting-style business cases — shorter in scope, deeper in business reasoning.
-Each case answers one decision, backed by data.
+This portfolio is built as a system, not a folder. What's coming, and in what order:
+
+| Next | Focus | Status |
+|---|---|---|
+| Cost recalibration (fraud-detection) | Derive `cost_fn` from real transaction amounts instead of assumed values | 🔜 Next |
+| IPSA Volatility ML | GJR-GARCH + ML benchmark on Chilean equity market — extends my thesis work | 🔜 Planned |
+| `apps/` | Streamlit tools built on project outputs, for business stakeholders | 🔜 Planned |
+| `cases/` | Consulting-style business cases — one decision, backed by data | 🔜 Planned |
+
+Nothing is listed here as done until it is.
 
 ---
 
@@ -108,12 +134,17 @@ Business Problem → Decision to Support → Data → Model → Business Impact
 **Jose Lopez Pino**
 Industrial Engineer → Data Scientist | Business Focus
 
-*Industrial Engineering in Chile (5.5-year program, comparable to a U.S. M.S.) —
-business strategy, finance, operations, and technology management backed by
-rigorous foundations in statistics, optimization, and linear algebra.
-This drives a business-first approach to every analytical problem.*
+Industrial Engineering in Chile is a 5.5-year professional degree that combines
+business disciplines — strategy, finance, marketing, economics, operations and
+technology management — with rigorous quantitative training in statistics,
+probability, optimization, linear algebra and operations research.
 
-*Thesis: Volatility Forecasting of IPSA Stock Returns using a GJR-GARCH model.*
+That foundation built one thing above all: structured analytical thinking aimed
+at real decisions, not academic exercises.
+
+My thesis tested it early. I built a GJR-GARCH model to forecast the volatility of
+IPSA stocks (Santiago Stock Exchange) — applying statistical rigor to real financial
+markets before data science was part of my vocabulary.
 
 [![GitHub](https://img.shields.io/badge/GitHub-joselopezp-181717?style=flat&logo=github)](https://github.com/joselopezp)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-jose--lopez--pino-0077B5?style=flat&logo=linkedin)](https://www.linkedin.com/in/jose-lopez-pino/)
@@ -147,22 +178,43 @@ Mi formación en Ingeniería Civil Industrial me enseñó algo antes que la cien
 partir del problema de negocio, no de los datos.
 
 Este portafolio aplica ese principio de extremo a extremo, desde el encuadre del problema
-hasta sistemas de machine learning desplegados. Cada proyecto sigue un enfoque CRISP-DM + Lean,
-guiado por una pregunta constante en cada fase: *¿este análisis habilita una decisión de negocio real?*
-
-Los proyectos abarcan modelado ML, apps interactivas, agentes de IA y casos de negocio —
-todos construidos para demostrar impacto, no solo técnica.
+hasta sistemas de machine learning listos para despliegue. Cada proyecto sigue un enfoque
+CRISP-DM + Lean, guiado por una pregunta constante en cada fase:
+*¿este análisis habilita una decisión de negocio real?*
 
 > 🎓 Trabajo del bootcamp: [bootcamp-data-science-portfolio](https://github.com/joselopezp/bootcamp-data-science-portfolio)
 
 ---
 
-## 🚀 Proyectos Destacados
+## 🚀 Proyecto Destacado
 
-| Proyecto | Dominio | Técnicas Clave | Entregable | Estado |
-|---|---|---|---|:---:|
-| [Sistema de Detección de Fraude](projects/fraud-detection/) | FinTech | XGBoost · SMOTE · Threshold por costo · Expected Loss | Notebook + App Streamlit | 🔄 En progreso |
-| [Simulador de Tasa Impositiva](projects/tax-rate-simulator/) | Política Pública · EconML | Regresión de panel · Monte Carlo · Curva de Laffer | Dashboard interactivo | 🔜 Planificado |
+### [Sistema de Detección de Fraude](projects/fraud-detection/) · FinTech · ✅ Completo
+
+**Decisión que apoya:** ¿en qué umbral debe marcarse una transacción como fraudulenta,
+si no detectar fraude cuesta 20 veces más que bloquear a un cliente legítimo?
+
+El proyecto reencuadra la detección de fraude como un **problema de minimización de costo**,
+no de clasificación — porque un modelo que no marca nada obtiene 99.83% de accuracy
+y detecta cero fraude.
+
+| Métrica | Línea base ingenua | Este sistema |
+|---|---|---|
+| Fraude detectado | 0 de 71 (0%) | **58 de 71 (81.7%)** |
+| Expected Loss | USD 21,300 | **USD 4,320 (−79.7%)** |
+| Legítimas bloqueadas | 0 | 28 (revisables manualmente) |
+
+**Modelo:** Random Forest + `class_weight='balanced'` · umbral calibrado t\* = 0.0414
+**Set de prueba:** 42,721 transacciones · 71 casos de fraude (tasa 0.17%)
+**Técnicas:** calibración de umbral por costo · AUC-PR · Expected Loss · leaderboard de 9 modelos
+
+Dos de cuatro objetivos no se cumplieron (AUC-PR 0.7861 vs 0.85 · precision 0.6744 vs 0.70)
+y ambos están documentados con su causa en el resumen ejecutivo, no ocultos.
+Los parámetros de costo son valores asumidos, no registros reales de pérdida — la
+recomendación lo declara como primer paso de calibración antes de desplegar.
+
+📄 [Executive Summary (EN)](projects/fraud-detection/reports/executive_summary_EN.md) ·
+[Resumen Ejecutivo (ES)](projects/fraud-detection/reports/executive_summary_ES.md) ·
+6 notebooks que cubren el ciclo CRISP-DM completo
 
 ---
 
@@ -171,22 +223,30 @@ todos construidos para demostrar impacto, no solo técnica.
 ```
 applied-data-science-portfolio/
 ├── projects/      ← Proyectos ML end-to-end (CRISP-DM + Lean)
-├── apps/          ← Dashboards Streamlit y herramientas interactivas
-├── agents/        ← Proyectos de agentes de IA
-└── cases/         ← Casos de negocio (estilo consulting)
+│   └── fraud-detection/
+│       ├── notebooks/   ← 01 negocio → 06 despliegue
+│       ├── reports/     ← Resúmenes ejecutivos + figuras
+│       └── src/
+└── requirements.txt
 ```
 
-### Projects
-Ciclo completo CRISP-DM — desde la comprensión del negocio hasta artefactos listos para despliegue. Cada proyecto parte de un Problem Statement Canvas, no de un dataset.
+Cada proyecto parte de un Problem Statement Canvas, no de un dataset, y termina con una
+conclusión legible para el negocio — no con una métrica.
 
-### Apps
-Herramientas interactivas construidas sobre los outputs de los proyectos. Diseñadas para stakeholders de negocio, no solo audiencias técnicas.
+---
 
-### Agents
-Proyectos de agentes de IA que aplican LLMs para automatizar flujos analíticos y de negocio.
+## 🗺 Roadmap
 
-### Cases
-Casos de negocio estilo consulting — más acotados en alcance, más profundos en razonamiento de negocio. Cada caso responde una decisión, respaldada por datos.
+Este portafolio está construido como un sistema, no como una carpeta. Lo que viene, y en qué orden:
+
+| Siguiente | Foco | Estado |
+|---|---|---|
+| Recalibración de costos (fraud-detection) | Derivar `cost_fn` de montos reales de transacción en vez de valores asumidos | 🔜 Próximo |
+| IPSA Volatility ML | GJR-GARCH + benchmark ML sobre el mercado accionario chileno — extiende mi Memoria de Título | 🔜 Planificado |
+| `apps/` | Herramientas Streamlit sobre los outputs de los proyectos, para stakeholders de negocio | 🔜 Planificado |
+| `cases/` | Casos de negocio estilo consulting — una decisión, respaldada por datos | 🔜 Planificado |
+
+Nada aparece aquí como terminado hasta que lo esté.
 
 ---
 
@@ -211,7 +271,8 @@ CRISP-DM · Lean · Problem Statement Canvas · Enfoque business-first
 
 ## 🧭 Metodología: CRISP-DM + Lean
 
-Los proyectos siguen CRISP-DM como estructura principal — no porque fue enseñado, sino porque fuerza la pregunta correcta primero: *¿qué decisión de negocio apoya este análisis?*
+Los proyectos siguen CRISP-DM como estructura principal — no porque fue enseñado, sino
+porque fuerza la pregunta correcta primero: *¿qué decisión de negocio apoya este análisis?*
 
 Los principios Lean eliminan el desperdicio en cada fase:
 - Sin EDA exhaustivo — solo lo que informa la decisión
@@ -234,9 +295,17 @@ Problema de Negocio → Decisión a Apoyar → Datos → Modelo → Impacto de N
 **Jose Lopez Pino**
 Ingeniero Civil Industrial → Científico de Datos | Enfoque en Negocios
 
-*La Ingeniería Civil Industrial en Chile (programa de 5,5 años, comparable a un M.S. en EE.UU.) abarca gestión estratégica, finanzas, operaciones y gestión tecnológica, respaldada por bases rigurosas en estadística, optimización y álgebra lineal. Esto impulsa un enfoque business-first en cada problema analítico.*
+La Ingeniería Civil Industrial en Chile es una carrera profesional de 5,5 años que combina
+disciplinas de negocio — estrategia, finanzas, marketing, economía, operaciones y gestión
+tecnológica — con una rigurosa formación cuantitativa en estadística, probabilidad,
+optimización, álgebra lineal e investigación de operaciones.
 
-*Memoria de Título: Pronóstico de Volatilidad de acciones del IPSA usando un modelo GJR-GARCH.*
+Esa base desarrolló principalmente una cosa: un pensamiento analítico estructurado,
+enfocado en decisiones reales, no en ejercicios académicos.
+
+Mi Memoria de Título lo puso a prueba temprano. Construí un modelo GJR-GARCH para pronosticar
+la volatilidad de acciones del IPSA (Bolsa de Santiago) — aplicando rigor estadístico a
+mercados financieros reales antes de que Ciencia de Datos fuera parte de mi vocabulario.
 
 [![GitHub](https://img.shields.io/badge/GitHub-joselopezp-181717?style=flat&logo=github)](https://github.com/joselopezp)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-jose--lopez--pino-0077B5?style=flat&logo=linkedin)](https://www.linkedin.com/in/jose-lopez-pino/)
