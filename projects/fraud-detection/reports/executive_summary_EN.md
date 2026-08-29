@@ -80,11 +80,11 @@ maximize threshold accuracy before production deployment.
 
 | Action | Owner | Timeline |
 |---|---|---|
-| Calibrate cost_fn and cost_fp with real institutional loss data | Risk / Finance team | Sprint 1 |
-| Implement human review queue for flagged transactions | Operations team | Sprint 1 |
-| Test XGBoost with hyperparameter tuning (close AUC-PR gap) | ML team | Sprint 2 |
+| Calibrate cost_fn and cost_fp with real institutional loss data | Risk / Finance | Immediate · Sprint 1 |
+| Implement human review queue for flagged transactions | Operations | Immediate · Sprint 1 |
+| Test XGBoost with hyperparameter tuning (close AUC-PR gap) | ML team | Short-term · Sprint 2 |
 | Retrain model monthly with new transaction data | ML team | Ongoing |
-| Wrap model in REST API for real-time scoring | Engineering team | Sprint 3 |
+| Wrap model in REST API for real-time scoring | Engineering | 90 days · Sprint 3 |
 
 ---
 

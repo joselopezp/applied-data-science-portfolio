@@ -81,11 +81,11 @@ reales de la institución antes del despliegue en producción.
 
 | Acción | Responsable | Plazo |
 |---|---|---|
-| Calibrar cost_fn y cost_fp con datos reales de pérdidas institucionales | Equipo de Riesgo / Finanzas | Sprint 1 |
-| Implementar cola de revisión humana para transacciones marcadas | Equipo de Operaciones | Sprint 1 |
-| Probar XGBoost con hyperparameter tuning (cerrar brecha AUC-PR) | Equipo ML | Sprint 2 |
+| Calibrar cost_fn y cost_fp con datos reales de pérdidas institucionales | Riesgo / Finanzas | Inmediato · Sprint 1 |
+| Implementar cola de revisión humana para transacciones marcadas | Operaciones | Inmediato · Sprint 1 |
+| Probar XGBoost con hyperparameter tuning (cerrar brecha AUC-PR) | Equipo ML | Corto plazo · Sprint 2 |
 | Reentrenar el modelo mensualmente con nuevos datos de transacciones | Equipo ML | Continuo |
-| Exponer el modelo en REST API para scoring en tiempo real | Equipo de Ingeniería | Sprint 3 |
+| Exponer el modelo en REST API para scoring en tiempo real | Ingeniería | 90 días · Sprint 3 |
 
 ---
 
