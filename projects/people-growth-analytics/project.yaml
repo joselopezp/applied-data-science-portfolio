@@ -5,5 +5,5 @@ framework: CRISP-DM + LEAN
 author: Jose Marcel Lopez Pino
 created: 07-12-2026
 status: In Progress
-python: "3.12"
+python: "3.11"
 tools: "Python, Power BI"
