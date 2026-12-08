@@ -3,7 +3,7 @@
 > **Jose Lopez Pino** | Industrial Engineer → Data Scientist | Business Focus
 > 🌍 Open to remote opportunities and relocation | Based in Chile 🇨🇱
 
-![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
 ![Machine Learning](https://img.shields.io/badge/ML-Scikit--Learn%20%7C%20XGBoost-F7931E?logo=scikitlearn&logoColor=white)
 ![Framework](https://img.shields.io/badge/Framework-CRISP--DM%20%2B%20Lean-2E86AB)
 ![License](https://img.shields.io/badge/License-MIT-yellow)

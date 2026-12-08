@@ -1,6 +1,8 @@
 # ============================================================================
 # new-project-scaffold.ps1 — Applied Data Science Portfolio (PBL, CRISP-DM + LEAN)
-# Version: 2.0 | 07-12-2026
+# Version: 2.1 | 07-12-2026
+#
+# v2.1: Python 3.11 (portfolio standard, chosen for library compatibility)
 #
 # Changes vs 1.1 (bootcamp):
 #   - Project names in descriptive kebab-case WITHOUT number (no "project-N-")
@@ -85,7 +87,7 @@ framework: CRISP-DM + LEAN
 author: Jose Marcel Lopez Pino
 created: $(Get-Date -Format 'dd-MM-yyyy')
 status: In Progress
-python: "3.12"
+python: "3.11"
 tools: $Tools
 "@
 
@@ -184,7 +186,7 @@ Write-Utf8NoBom (Join-Path $ProjectPath "README.md") @"
 > **Applied Data Science Portfolio — Independent Project** | CRISP-DM + LEAN
 
 ![Status](https://img.shields.io/badge/Status-In%20Progress-orange)
-![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
 ![Framework](https://img.shields.io/badge/Framework-CRISP--DM%20%2B%20LEAN-2E86AB)
 ![Type](https://img.shields.io/badge/Type-$TypeBadge-blueviolet)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
