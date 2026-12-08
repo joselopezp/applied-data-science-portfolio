@@ -1,0 +1,21 @@
+# Data files (excluded from Git; README placeholders kept)
+data/raw/*
+data/processed/*
+data/final/*
+!data/raw/README.md
+!data/processed/README.md
+!data/final/README.md
+
+# Models
+models/*.pkl
+models/*.joblib
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+# Power BI Project (PBIP) — local, machine-specific files
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
