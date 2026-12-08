@@ -1,37 +1,61 @@
 # ============================================================================
-# new-project-scaffold.ps1 — PBL (Project-Based Learning) CRISP-DM + LEAN
-# Version: 1.1 | 2026-04-06
+# new-project-scaffold.ps1 — Applied Data Science Portfolio (PBL, CRISP-DM + LEAN)
+# Version: 2.0 | 07-12-2026
+#
+# Changes vs 1.1 (bootcamp):
+#   - Project names in descriptive kebab-case WITHOUT number (no "project-N-")
+#   - No bootcamp module in project.yaml / README (independent applied project)
+#   - Creates the 6 CRISP-DM notebooks (valid empty .ipynb, UTF-8 without BOM)
+#   - Creates docs/ files and data/*/README.md placeholders
+#   - Optional -PowerBI switch: adds powerbi/ folder + PBIP .gitignore rules
+#   - Optional -Type: badge text for the README placeholder
+#   - Removed Spark-specific .gitignore rules from M9
+#
+# Usage (from the portfolio root or anywhere):
+#   .\scripts\new-project-scaffold.ps1 -ProjectName people-growth-analytics -Type "People Analytics" -PowerBI
 # ============================================================================
 param(
-    [string]$ProjectName
+    [string]$ProjectName,
+    [string]$Type = "Applied Analytics",
+    [switch]$PowerBI
 )
 
-# Si no se pasa ProjectName, pedirlo al usuario
 if (-not $ProjectName) {
-    $ProjectName = Read-Host "Ingresa el nombre del proyecto (ej. project-8-retailmax-big-data)"
+    $ProjectName = Read-Host "Ingresa el nombre del proyecto (ej. people-growth-analytics)"
 }
 
-# Resolve portfolio root as the parent of the scripts\ folder
+# Portfolio root = parent of the scripts\ folder
 $PortfolioRoot = Split-Path -Parent $PSScriptRoot
 $ProjectsPath  = Join-Path $PortfolioRoot "projects"
 $ProjectPath   = Join-Path $ProjectsPath $ProjectName
 
-# Validar nombre estilo kebab-case
-if ($ProjectName -notmatch '^project-\d+-[a-z0-9]+(-[a-z0-9]+)*$') {
-    Write-Host "WARNING: Name '$ProjectName' may not follow convention: project-N-descriptive-name" -ForegroundColor Yellow
-    Write-Host "Example: project-8-retailmax-big-data" -ForegroundColor Yellow
+# Applied portfolio convention: descriptive kebab-case, no number prefix
+if ($ProjectName -match '^project-\d+') {
+    Write-Host "ERROR: '$ProjectName' uses the bootcamp convention (project-N-...)." -ForegroundColor Red
+    Write-Host "Applied portfolio uses descriptive kebab-case without number. Example: people-growth-analytics" -ForegroundColor Yellow
+    exit 1
+}
+if ($ProjectName -notmatch '^[a-z0-9]+(-[a-z0-9]+)*$') {
+    Write-Host "ERROR: '$ProjectName' is not kebab-case (lowercase, digits, hyphens)." -ForegroundColor Red
+    exit 1
 }
 
-# Abort if project already exists
 if (Test-Path $ProjectPath) {
     Write-Host "ERROR: Project already exists at $ProjectPath" -ForegroundColor Red
     exit 1
 }
 
-Write-Host "Creating new PBL project: $ProjectName in $ProjectPath" -ForegroundColor Green
+Write-Host "Creating new applied project: $ProjectName" -ForegroundColor Green
+
+# Writes UTF-8 WITHOUT BOM: Jupyter's JSON parser rejects a BOM in .ipynb files,
+# and Windows PowerShell 5.1 Out-File -Encoding UTF8 always adds one.
+function Write-Utf8NoBom([string]$Path, [string]$Content) {
+    $Encoding = New-Object System.Text.UTF8Encoding($false)
+    [System.IO.File]::WriteAllText($Path, $Content, $Encoding)
+}
 
 # ==========================================================================
-# 1. Crear estructura de directorios
+# 1. Directory structure
 # ==========================================================================
 $Dirs = @(
     "data\raw",
@@ -41,6 +65,7 @@ $Dirs = @(
     "src",
     "docs"
 )
+if ($PowerBI) { $Dirs += "powerbi" }
 
 foreach ($Dir in $Dirs) {
     New-Item -ItemType Directory -Path (Join-Path $ProjectPath $Dir) -Force | Out-Null
@@ -51,22 +76,24 @@ Set-Location $ProjectPath
 # ==========================================================================
 # 2. project.yaml — metadata
 # ==========================================================================
-@"
+$Tools = if ($PowerBI) { '"Python, Power BI"' } else { '"Python"' }
+Write-Utf8NoBom (Join-Path $ProjectPath "project.yaml") @"
 name: $ProjectName
 type: PBL
+origin: "Independent applied project (post-bootcamp)"
 framework: CRISP-DM + LEAN
 author: Jose Marcel Lopez Pino
-created: $(Get-Date -Format 'yyyy-MM-dd')
+created: $(Get-Date -Format 'dd-MM-yyyy')
 status: In Progress
-module: "M9 - Fundamentos de Big Data"
 python: "3.12"
-"@ | Out-File project.yaml -Encoding UTF8
+tools: $Tools
+"@
 
 # ==========================================================================
 # 3. .gitignore — project-level
 # ==========================================================================
-@"
-# Data files (raw data excluded from Git)
+$GitIgnore = @"
+# Data files (excluded from Git; README placeholders kept)
 data/raw/*
 data/processed/*
 data/final/*
@@ -74,49 +101,103 @@ data/final/*
 !data/processed/README.md
 !data/final/README.md
 
-# Parquet and large files
-*.parquet
-*.snappy
-
-# Spark
-spark-warehouse/
-metastore_db/
-derby.log
-
 # Models
 models/*.pkl
 models/*.joblib
 
+# Jupyter
+.ipynb_checkpoints/
+
 # OS
 .DS_Store
 Thumbs.db
-"@ | Out-File .gitignore -Encoding UTF8
+"@
+if ($PowerBI) {
+    $GitIgnore += @"
+
+# Power BI Project (PBIP) — local, machine-specific files
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+"@
+}
+Write-Utf8NoBom (Join-Path $ProjectPath ".gitignore") $GitIgnore
 
 # ==========================================================================
-# 4. README.md — placeholder
+# 4. data/*/README.md placeholders (kept in Git by the .gitignore exceptions)
 # ==========================================================================
-@"
+$DataReadmes = @{
+    "data\raw"       = "Original data — never modify. See project README > Data Source for download steps."
+    "data\processed" = "Intermediate clean data — generated by the notebooks."
+    "data\final"     = "Analysis-ready datasets — generated by the notebooks."
+}
+foreach ($Key in $DataReadmes.Keys) {
+    Write-Utf8NoBom (Join-Path $ProjectPath "$Key\README.md") "# $Key`n`n$($DataReadmes[$Key])`n"
+}
+
+# ==========================================================================
+# 5. Notebooks 01 → 06 (valid empty notebooks)
+# ==========================================================================
+$Notebooks = @(
+    "01_business_understanding",
+    "02_data_understanding",
+    "03_data_preparation",
+    "04_modeling",
+    "05_evaluation",
+    "06_deployment"
+)
+$EmptyNotebook = '{"cells": [], "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}, "language_info": {"name": "python"}}, "nbformat": 4, "nbformat_minor": 5}'
+foreach ($Nb in $Notebooks) {
+    Write-Utf8NoBom (Join-Path $ProjectPath "notebooks\$Nb.ipynb") $EmptyNotebook
+}
+
+# ==========================================================================
+# 6. docs/
+# ==========================================================================
+Write-Utf8NoBom (Join-Path $ProjectPath "docs\architecture.md") "# Architecture — $ProjectName`n`n_To be completed._`n"
+Write-Utf8NoBom (Join-Path $ProjectPath "docs\decisions_log.md") @"
+# Decisions Log — $ProjectName
+
+| # | Date | Decision | Rationale | Alternatives Considered | LEAN Value? |
+|---|------|----------|-----------|------------------------|-------------|
+"@
+Write-Utf8NoBom (Join-Path $ProjectPath "docs\lean_retrospective.md") "# LEAN Retrospective — $ProjectName`n`n_To be completed after notebook 06._`n"
+
+# ==========================================================================
+# 7. powerbi/ README (only with -PowerBI)
+# ==========================================================================
+if ($PowerBI) {
+    Write-Utf8NoBom (Join-Path $ProjectPath "powerbi\README.md") @"
+# Power BI — $ProjectName
+
+Save the report from Power BI Desktop as a **Power BI Project (.pbip)** in this folder,
+so report and model are stored as text files and changes are visible in Git.
+"@
+}
+
+# ==========================================================================
+# 8. README.md — placeholder (completed after notebook 06)
+# ==========================================================================
+$TypeBadge = [uri]::EscapeDataString($Type) -replace '-', '--'
+Write-Utf8NoBom (Join-Path $ProjectPath "README.md") @"
 # $ProjectName
 
-> **CRISP-DM + LEAN — PBL Project** | Module 9: Fundamentos de Big Data
+> **Applied Data Science Portfolio — Independent Project** | CRISP-DM + LEAN
 
 ![Status](https://img.shields.io/badge/Status-In%20Progress-orange)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![Framework](https://img.shields.io/badge/Framework-CRISP--DM%20%2B%20LEAN-2E86AB)
-![Type](https://img.shields.io/badge/Type-Big%20Data%20%2B%20ML-blueviolet)
+![Type](https://img.shields.io/badge/Type-$TypeBadge-blueviolet)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 
 ---
 
 > README will be completed after all 6 CRISP-DM notebooks are finished.
 > See ``notebooks/`` for current progress.
-"@ | Out-File README.md -Encoding UTF8
+"@
 
 # ==========================================================================
-# 5. src/__init__.py
+# 9. src/__init__.py
 # ==========================================================================
-@"
-# $ProjectName — source modules
-"@ | Out-File src\__init__.py -Encoding UTF8
+Write-Utf8NoBom (Join-Path $ProjectPath "src\__init__.py") "# $ProjectName — source modules`n"
 
-Write-Host "Project scaffold created successfully!" -ForegroundColor Cyan
+Write-Host "Project scaffold created successfully at projects\$ProjectName" -ForegroundColor Cyan
